@@ -1,0 +1,49 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Stock entry | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<a class="small text-muted d-inline-flex align-items-center gap-1 mb-2" href="{% url 'inv-entries-list' %}">
+  <svg class="app-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Stock entries
+</a>
+
+<div id="detail-notice" class="alert d-none" role="status"></div>
+
+<div id="state-loading" aria-busy="true"><span class="drp-skeleton mb-3" style="width:14rem;height:2rem"></span><span class="drp-skeleton" style="height:10rem"></span></div>
+
+<div id="state-error" class="drp-state d-none">
+  <div class="drp-state-icon is-danger"><svg class="app-icon" aria-hidden="true"><use href="#i-alert-circle"/></svg></div>
+  <h3>Could not open this entry</h3>
+  <p class="text-muted small" id="error-text"></p>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-retry">Try again</button>
+</div>
+
+<div id="state-content" class="d-none">
+  <div class="drp-page-header">
+    <div>
+      <p class="drp-eyebrow mb-1" id="entry-type"></p>
+      <h1 class="d-flex align-items-center gap-3 flex-wrap"><span class="font-monospace" id="entry-number"></span><span id="entry-status"></span></h1>
+    </div>
+    <div class="d-flex gap-2 flex-wrap" id="entry-actions"></div>
+  </div>
+
+  <div class="card mb-4"><div class="card-body"><dl class="drp-facts" id="entry-facts"></dl></div></div>
+
+  <div class="card">
+    <div class="card-header">Lines</div>
+    <div class="drp-table-wrap">
+      <table class="table align-middle mb-0">
+        <thead><tr id="lines-head"></tr></thead>
+        <tbody id="lines-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="text-muted mt-3 mb-0" id="entry-remarks"></p>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/inventory/entry_detail.js' %}"></script>
+<script>window.addEventListener('load', function () { EntryDetailInit({{ entry_id }}); });</script>
+{% endblock %}

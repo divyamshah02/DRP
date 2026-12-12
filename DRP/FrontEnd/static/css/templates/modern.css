@@ -1,0 +1,18 @@
+/* Modern: soft rounded surfaces, gentle shadows, confident headings. */
+:root[data-template="modern"] {
+  --drp-radius-sm: 8px;
+  --drp-radius: 12px;
+  --drp-radius-lg: 18px;
+  --drp-card-pad: 1.25rem;
+  --drp-heading-weight: 700;
+  --drp-heading-tracking: -0.015em;
+  --drp-btn-weight: 600;
+  --drp-th-transform: uppercase;
+  --drp-th-tracking: .06em;
+}
+
+[data-template="modern"] .table > thead > tr > th { background: var(--drp-surface-2); }
+[data-template="modern"] .table > thead > tr > th:first-child { border-top-left-radius: var(--drp-radius-sm); }
+[data-template="modern"] .table > thead > tr > th:last-child { border-top-right-radius: var(--drp-radius-sm); }
+[data-template="modern"] .table > :not(caption) > * > * { border-bottom-color: var(--drp-border); }
+[data-template="modern"] .btn-primary { box-shadow: 0 1px 2px rgba(15, 27, 36, .12); }

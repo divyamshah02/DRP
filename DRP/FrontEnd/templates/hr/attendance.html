@@ -1,0 +1,34 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Attendance | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <h1>Daily attendance</h1>
+    <p class="text-muted mb-0">Record who was in, who was absent and when people came and went.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap align-items-end">
+    <label class="d-flex flex-column gap-1"><span class="small fw-semibold">Day</span><input type="date" class="form-control" id="att-date"></label>
+    <button type="button" class="btn btn-outline-secondary" id="att-all-present">Mark everyone present</button>
+    <button type="button" class="btn btn-primary" id="att-save">Save attendance</button>
+  </div>
+</div>
+
+<div id="att-banner" class="alert alert-info d-none" role="status"></div>
+<div id="att-error" class="alert alert-danger d-none" role="alert"></div>
+<div class="card">
+  <div class="drp-table-wrap">
+    <table class="table align-middle mb-0">
+      <thead><tr><th scope="col">Employee</th><th scope="col">Status</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Notes</th></tr></thead>
+      <tbody id="att-body"><tr><td colspan="5"><span class="drp-skeleton" style="height:1.5rem"></span></td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/hr/attendance.js' %}"></script>
+<script>window.addEventListener('load', AttendanceInit);</script>
+{% endblock %}

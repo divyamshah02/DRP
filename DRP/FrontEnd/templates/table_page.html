@@ -1,0 +1,24 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% comment %}
+  The common "heading + table card" page. A view passes `page`: title, subtitle, table_id,
+  script (static path) and init (the function that fills the card).
+{% endcomment %}
+
+{% block title %}{{ page.title }} | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <h1>{{ page.title }}</h1>
+    <p class="text-muted mb-0">{{ page.subtitle }}</p>
+  </div>
+</div>
+<div class="card" id="{{ page.table_id }}"></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static page.script %}"></script>
+<script>window.addEventListener('load', {{ page.init }});</script>
+{% endblock %}

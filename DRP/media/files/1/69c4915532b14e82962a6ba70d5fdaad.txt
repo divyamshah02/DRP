@@ -1,0 +1,3 @@
+Warehouse receiving SOP
+
+How incoming material is inspected, binned and booked.

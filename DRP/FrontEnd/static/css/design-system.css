@@ -1,0 +1,36 @@
+/* Layout used only by the design system reference page */
+.ds-bar {
+  position: sticky; top: 0; z-index: 1030;
+  background: color-mix(in srgb, var(--drp-surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--drp-border);
+}
+.ds-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: .75rem; padding-bottom: .75rem; }
+.ds-controls { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.ds-swatches { display: flex; gap: .4rem; }
+.ds-swatch {
+  width: 1.5rem; height: 1.5rem; border-radius: 50%; padding: 0;
+  background: var(--c); border: 2px solid var(--drp-surface);
+  box-shadow: 0 0 0 1px var(--drp-border-strong); cursor: pointer;
+}
+.ds-swatch.is-active { box-shadow: 0 0 0 2px var(--drp-text); }
+[data-template-choice].is-active { background: var(--drp-primary); border-color: var(--drp-primary); color: var(--drp-on-primary); }
+
+.ds-icon-sun { display: none; }
+:root[data-theme="dark"] .ds-icon-sun { display: inline-flex; }
+:root[data-theme="dark"] .ds-icon-moon { display: none; }
+.ds-icon-moon, .ds-icon-sun { align-items: center; }
+.ds-theme-label { margin-left: .35rem; }
+
+.ds-main { padding-top: 2.5rem; padding-bottom: 4rem; }
+.ds-intro { margin-bottom: 2rem; }
+.ds-lead { max-width: 42rem; }
+.ds-section { margin-top: 2.5rem; }
+.ds-title { font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--drp-text-muted); font-weight: 600; margin-bottom: .9rem; }
+.ds-footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--drp-border); }
+
+.ds-tokens { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem; }
+@media (min-width: 576px) { .ds-tokens { grid-template-columns: repeat(3, 1fr); } }
+.ds-tokens > div { display: flex; flex-direction: column; gap: .15rem; font-size: .85rem; }
+.ds-tokens i { display: block; height: 3rem; border-radius: var(--drp-radius-sm); margin-bottom: .35rem; }
+.ds-tokens code { font-size: .72rem; color: var(--drp-text-muted); }

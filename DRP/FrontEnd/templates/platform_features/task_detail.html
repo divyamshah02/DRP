@@ -1,0 +1,14 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Task | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<span id="task-back" data-href="{% url 'tasks-list' %}" hidden></span>
+<div id="task-root"><span class="drp-skeleton" style="height:14rem"></span></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/platform/tasks.js' %}"></script>
+<script>window.addEventListener('load', function () { loadTaskMeta().then(function () { TaskDetailInit({{ task_id }}); }); });</script>
+{% endblock %}

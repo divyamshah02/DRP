@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Design System | {{ brand.name }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/design-system.css' %}">
+{% endblock %}
+
+{% block body %}
+<header class="ds-bar">
+  <div class="container-xl ds-bar-inner">
+    {% include 'includes/logo.html' %}
+
+    <div class="ds-controls">
+      <div class="btn-group btn-group-sm" role="group" aria-label="Template">
+        {% for item in drp_templates %}
+        <button type="button" class="btn btn-outline-secondary" data-template-choice="{{ item.key }}">{{ item.label }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="ds-swatches" role="group" aria-label="Preview organization brand colour">
+        <button type="button" class="ds-swatch" data-primary="#0E6B6B" data-accent="#F2A93B" style="--c:#0E6B6B" aria-label="DRP teal"></button>
+        <button type="button" class="ds-swatch" data-primary="#2F5BEA" data-accent="#FFB020" style="--c:#2F5BEA" aria-label="Blue"></button>
+        <button type="button" class="ds-swatch" data-primary="#B4233C" data-accent="#2F9E8F" style="--c:#B4233C" aria-label="Crimson"></button>
+        <button type="button" class="ds-swatch" data-primary="#3F7D2B" data-accent="#E07A1F" style="--c:#3F7D2B" aria-label="Green"></button>
+        <button type="button" class="ds-swatch" data-primary="#3A3F4B" data-accent="#D9A441" style="--c:#3A3F4B" aria-label="Graphite"></button>
+      </div>
+
+      <button type="button" class="btn btn-outline-secondary btn-sm" id="ds-theme-toggle" aria-label="Toggle light and dark mode">
+        <span class="ds-icon-moon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        <span class="ds-icon-sun"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span>
+        <span class="ds-theme-label">Theme</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container-xl ds-main">
+  <div class="ds-intro">
+    <p class="drp-eyebrow mb-2">Step 1 / Design system reference</p>
+    <h1 class="mb-2">One system, four templates.</h1>
+    <p class="text-muted mb-0 ds-lead">Every module is built from the components on this page. Switch the template, the colour mode and an organization brand colour above to see them all change together.</p>
+  </div>
+
+  <!-- Brand -->
+  <section class="ds-section" aria-labelledby="s-brand">
+    <h2 id="s-brand" class="ds-title">Brand</h2>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Logo lockups</div>
+          <div class="card-body d-flex flex-column gap-4 justify-content-center">
+            {% include 'includes/logo.html' with size='lg' %}
+            <div class="d-flex align-items-center gap-4 flex-wrap">
+              {% include 'includes/logo.html' %}
+              {% include 'includes/logo.html' with size='sm' %}
+              {% include 'includes/logo.html' with hide_name=1 %}
+            </div>
+            <p class="text-muted small mb-0">When an organization uploads a logo image it replaces the mark and name. Without one, the mark plus the organization name is used.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card h-100">
+          <div class="card-header">Colour tokens</div>
+          <div class="card-body">
+            <div class="ds-tokens">
+              <div><i style="background:var(--drp-primary)"></i><b>Primary</b><code>--drp-primary</code></div>
+              <div><i style="background:var(--drp-accent)"></i><b>Accent</b><code>--drp-accent</code></div>
+              <div><i style="background:var(--drp-text)"></i><b>Text</b><code>--drp-text</code></div>
+              <div><i style="background:var(--drp-bg);border:1px solid var(--drp-border-strong)"></i><b>Background</b><code>--drp-bg</code></div>
+              <div><i style="background:var(--drp-surface);border:1px solid var(--drp-border-strong)"></i><b>Surface</b><code>--drp-surface</code></div>
+              <div><i style="background:var(--drp-border)"></i><b>Border</b><code>--drp-border</code></div>
+            </div>
+            <p class="text-muted small mt-3 mb-0">An organization sets only two inputs, primary and accent. Dark-mode variants are derived automatically.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-12">
+        <div class="card">
+          <div class="card-header">Typography</div>
+          <div class="card-body row g-4">
+            <div class="col-md-6">
+              <p class="drp-eyebrow mb-2">IBM Plex Sans / headings and interface</p>
+              <h1 class="mb-1">Heading 1</h1>
+              <h2 class="mb-1">Heading 2</h2>
+              <h3 class="mb-2">Heading 3</h3>
+              <p class="mb-0">Body text is set at 16px with a 1.55 line height so long forms and dense tables stay comfortable to read.</p>
+            </div>
+            <div class="col-md-6">
+              <p class="drp-eyebrow mb-2">IBM Plex Mono / codes and numbers</p>
+              <p class="drp-code fs-4 mb-1">PO-2026-00142</p>
+              <p class="drp-code mb-3">SKU STL-0450-A / Batch B-2291</p>
+              <p class="drp-num mb-0 fs-5">1,248,300.50</p>
+              <p class="text-muted small mb-0">Document numbers, SKUs, batch references and numeric columns.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buttons and forms -->
+  <section class="ds-section" aria-labelledby="s-forms">
+    <h2 id="s-forms" class="ds-title">Buttons and forms</h2>
+    <div class="row g-3">
+      <div class="col-lg-5">
+        <div class="card h-100">
+          <div class="card-header">Buttons</div>
+          <div class="card-body d-flex flex-column gap-3">
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-primary">Primary</button>
+              <button type="button" class="btn btn-outline-primary">Outline</button>
+              <button type="button" class="btn btn-outline-secondary">Secondary</button>
+              <button type="button" class="btn btn-danger">Delete</button>
+              <button type="button" class="btn btn-link">Link</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <button type="button" class="btn btn-primary btn-sm">Small</button>
+              <button type="button" class="btn btn-primary btn-lg">Large</button>
+              <button type="button" class="btn btn-primary" disabled>Disabled</button>
+              <button type="button" class="btn btn-primary" id="ds-loading-btn">
+                <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span><span class="ds-btn-text">Save changes</span>
+              </button>
+            </div>
+            <p class="text-muted small mb-0">Buttons that call an API show a spinner and disable themselves to prevent duplicate submissions. Try the last one.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card h-100">
+          <div class="card-header">Form controls</div>
+          <div class="card-body">
+            <form class="row g-3" onsubmit="return false" novalidate>
+              <div class="col-md-6">
+                <label class="form-label" for="ds-vendor">Vendor name</label>
+                <input type="text" class="form-control" id="ds-vendor" placeholder="Northline Metals">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="ds-status">Status</label>
+                <select class="form-select" id="ds-status">
+                  <option>Draft</option><option>Pending approval</option><option>Approved</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="ds-amount">Amount</label>
+                <input type="text" class="form-control drp-num" id="ds-amount" value="48,250.00">
+                <div class="form-text">Right aligned, tabular figures.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="ds-email">Email</label>
+                <input type="email" class="form-control is-invalid" id="ds-email" value="accounts@northline">
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <div class="col-12 d-flex gap-4 flex-wrap">
+                <div class="form-check"><input class="form-check-input" type="checkbox" id="ds-c1" checked><label class="form-check-label" for="ds-c1">Notify approvers</label></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ds-c2"><label class="form-check-label" for="ds-c2">Require GRN</label></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="ds-section" aria-labelledby="s-feedback">
+    <h2 id="s-feedback" class="ds-title">Alerts and status</h2>
+    <div class="row g-3">
+      <div class="col-lg-7 d-flex flex-column gap-2">
+        <div class="alert alert-success mb-0" role="alert"><b>Purchase order approved.</b> The vendor has been notified.</div>
+        <div class="alert alert-warning mb-0" role="alert"><b>Low stock.</b> Steel Rod 12mm is below its reorder level.</div>
+        <div class="alert alert-danger mb-0" role="alert"><b>Could not save.</b> Quantity must be greater than zero.</div>
+        <div class="alert alert-info mb-0" role="alert"><b>Heads up.</b> Inventory module is disabled for this organization.</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card h-100">
+          <div class="card-header">Status badges</div>
+          <div class="card-body d-flex flex-wrap gap-2 align-content-start">
+            <span class="drp-badge drp-badge-success">Approved</span>
+            <span class="drp-badge drp-badge-warning">Pending</span>
+            <span class="drp-badge drp-badge-danger">Rejected</span>
+            <span class="drp-badge drp-badge-primary">In production</span>
+            <span class="drp-badge">Draft</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section class="ds-section" aria-labelledby="s-data">
+    <h2 id="s-data" class="ds-title">Data table</h2>
+    <div class="card">
+      <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <span>Purchase orders</span>
+        <div class="d-flex gap-2">
+          <input type="search" class="form-control form-control-sm" placeholder="Search" aria-label="Search purchase orders" style="width:12rem">
+          <button type="button" class="btn btn-outline-secondary btn-sm">Export CSV</button>
+          <button type="button" class="btn btn-primary btn-sm">New order</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr><th scope="col">Document</th><th scope="col">Vendor</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col" class="num">Amount</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="code">PO-2026-00142</td><td>Northline Metals</td><td>08 Dec 2026</td><td><span class="drp-badge drp-badge-success">Approved</span></td><td class="num">48,250.00</td><td class="text-end"><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+            <tr><td class="code">PO-2026-00143</td><td>Kestrel Packaging</td><td>09 Dec 2026</td><td><span class="drp-badge drp-badge-warning">Pending</span></td><td class="num">6,910.50</td><td class="text-end"><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+            <tr><td class="code">PO-2026-00144</td><td>Halden Electricals</td><td>10 Dec 2026</td><td><span class="drp-badge">Draft</span></td><td class="num">112,004.75</td><td class="text-end"><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+            <tr><td class="code">PO-2026-00145</td><td>Orsted Fasteners</td><td>11 Dec 2026</td><td><span class="drp-badge drp-badge-danger">Rejected</span></td><td class="num">1,320.00</td><td class="text-end"><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-footer d-flex align-items-center justify-content-between flex-wrap gap-2">
+        <span class="text-muted small">Showing 1 to 4 of 48</span>
+        <nav aria-label="Pagination">
+          <ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled"><span class="page-link">Previous</span></li>
+            <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Containers -->
+  <section class="ds-section" aria-labelledby="s-containers">
+    <h2 id="s-containers" class="ds-title">Accordion, modal and menus</h2>
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="accordion" id="ds-accordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#ds-a1" aria-expanded="true" aria-controls="ds-a1">Approval levels</button></h3>
+            <div id="ds-a1" class="accordion-collapse collapse show" data-bs-parent="#ds-accordion"><div class="accordion-body">Admins decide who approves what and at which level, per department.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ds-a2" aria-expanded="false" aria-controls="ds-a2">Numbering</button></h3>
+            <div id="ds-a2" class="accordion-collapse collapse" data-bs-parent="#ds-accordion"><div class="accordion-body">Prefix, suffix and sequence per document type and branch.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="card h-100">
+          <div class="card-header">Dialogs</div>
+          <div class="card-body d-flex flex-wrap gap-2 align-content-start">
+            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#ds-modal">Confirm dialog</button>
+            <div class="dropdown">
+              <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Edit</a></li>
+                <li><a class="dropdown-item" href="#">Duplicate</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="#">Cancel order</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- States -->
+  <section class="ds-section" aria-labelledby="s-states">
+    <h2 id="s-states" class="ds-title">Loading, empty and error states</h2>
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body d-flex flex-column gap-3" aria-busy="true" aria-label="Loading">
+          <span class="drp-skeleton" style="width:40%"></span><span class="drp-skeleton"></span><span class="drp-skeleton" style="width:85%"></span><span class="drp-skeleton" style="width:60%"></span>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body drp-state">
+          <div class="drp-state-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+          <h3>No items yet</h3><p class="text-muted small mb-3">Create your first item to start tracking stock.</p>
+          <button type="button" class="btn btn-primary btn-sm">Add item</button>
+        </div></div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100"><div class="card-body drp-state">
+          <div class="drp-state-icon is-danger"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg></div>
+          <h3>Could not load data</h3><p class="text-muted small mb-3">Check your connection and try again.</p>
+          <button type="button" class="btn btn-outline-secondary btn-sm">Retry</button>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ds-footer">
+    <span class="drp-eyebrow">{{ brand.name }} / deployment mode: {{ deployment_mode }}</span>
+  </footer>
+</main>
+
+<div class="modal fade" id="ds-modal" tabindex="-1" aria-labelledby="ds-modal-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="ds-modal-title">Cancel purchase order?</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <span class="drp-code">PO-2026-00143</span> will be marked as cancelled and the approver will be notified. This is recorded in the audit log.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Keep order</button>
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel order</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/design_system.js' %}"></script>
+<script>
+  window.onload = function () {
+    DesignSystemInit();
+  };
+</script>
+{% endblock %}

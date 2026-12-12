@@ -1,0 +1,130 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ doc.title }} {{ doc.number }}</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 18mm; @bottom-center { content: "{{ doc.number }} · page " counter(page) " of " counter(pages); font-size: 8pt; color: #777; } }
+  * { box-sizing: border-box; }
+  html { background: #eceff1; }
+  body { margin: 0; color: #1d2428; font-size: 10.5pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 0 auto 24px; background: #fff; padding: 15mm 14mm; }
+  h1, h2, h3, p { margin: 0; }
+  table { border-collapse: collapse; width: 100%; }
+  img.logo { max-height: 22mm; max-width: 60mm; display: block; }
+  .head { width: 100%; margin-bottom: 8mm; }
+  .head td { vertical-align: top; }
+  .head .right { text-align: right; width: 45%; }
+  .brand-name { font-size: 17pt; font-weight: 700; }
+  .company-lines { font-size: 9pt; color: #555; margin-top: 2mm; }
+  .doc-title { font-size: 20pt; font-weight: 700; }
+  .number { font-size: 12pt; font-weight: 600; margin-top: 1mm; }
+  .status { display: inline-block; margin-top: 2mm; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .06em; padding: 1mm 3mm; }
+  .info { width: 100%; margin-bottom: 7mm; }
+  .info td { vertical-align: top; padding-right: 8mm; }
+  .label { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #6b767c; margin-bottom: 1mm; }
+  .party-name { font-weight: 700; font-size: 11.5pt; }
+  .party-lines { color: #444; font-size: 9.5pt; white-space: pre-line; }
+  .facts td { padding: .6mm 0; font-size: 9.5pt; vertical-align: top; }
+  .facts td:first-child { color: #6b767c; padding-right: 5mm; white-space: nowrap; }
+  .facts td:last-child { font-weight: 600; text-align: right; }
+  .items th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .05em; padding: 2.2mm 2.5mm; }
+  .items td { padding: 2.2mm 2.5mm; vertical-align: top; font-size: 10pt; }
+  .items th.right, .items td.right { text-align: right; white-space: nowrap; }
+  .items tr { page-break-inside: avoid; }
+  .totals { width: 74mm; margin: 5mm 0 0 auto; }
+  .totals td { padding: 1.4mm 2.5mm; font-size: 10pt; }
+  .totals td:last-child { text-align: right; white-space: nowrap; }
+  .totals .strong td { font-weight: 700; font-size: 11.5pt; }
+  .notes { margin-top: 8mm; font-size: 9.5pt; white-space: pre-line; }
+  .signatures { width: 100%; margin-top: 22mm; page-break-inside: avoid; }
+  .signatures td { padding-right: 8mm; font-size: 8.5pt; color: #555; }
+  .signatures .line { border-top: 1px solid #555; padding-top: 1.5mm; }
+  .footer { margin-top: 10mm; font-size: 8.5pt; color: #666; white-space: pre-line; }
+  .empty { padding: 8mm 0; text-align: center; color: #777; }
+  .toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: #12191d; color: #fff; padding: 10px 16px; font: 14px/1.3 system-ui, sans-serif; }
+  .toolbar a, .toolbar button { color: #fff; text-decoration: none; border: 1px solid #5d6b73; background: transparent; border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  .toolbar a.on { background: #fff; color: #12191d; border-color: #fff; }
+  .toolbar .group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .toolbar .primary { background: var(--primary); border-color: var(--primary); }
+  @media print { html { background: #fff; } .no-print { display: none !important; } .sheet { width: auto; min-height: 0; margin: 0; padding: 0; } }
+  @media (max-width: 800px) { .sheet { width: auto; padding: 8mm; } }
+  :root { --primary: {{ primary }}; --accent: {{ accent }}; }
+</style>
+{% include css_template %}
+</head>
+<body class="layout-{{ layout }}">
+{% if not pdf %}
+<div class="toolbar no-print">
+  <div class="group">
+    <strong>Layout</strong>
+    {% for item in layouts %}<a href="?layout={{ item.key }}&logo={% if show_logo %}1{% else %}0{% endif %}" class="{% if item.key == layout %}on{% endif %}">{{ item.label }}</a>{% endfor %}
+    {% if has_logo %}<a href="?layout={{ layout }}&logo={% if show_logo %}0{% else %}1{% endif %}">{% if show_logo %}Show name only{% else %}Show logo{% endif %}</a>{% endif %}
+  </div>
+  <div class="group">
+    <a class="primary" href="{% url 'core-print-pdf' doc_type doc_id %}?layout={{ layout }}&logo={% if show_logo %}1{% else %}0{% endif %}&download=1">Download PDF</a>
+    <button type="button" id="btn-print">Print</button>
+  </div>
+</div>
+{% endif %}
+<main class="sheet">
+  <table class="head"><tr>
+    <td>
+      {% if company.logo %}<img class="logo" src="{{ company.logo }}" alt="{{ company.name }}">
+      <div class="company-lines"><strong>{{ company.name }}</strong></div>
+      {% else %}<div class="brand-name">{{ company.name }}</div>{% endif %}
+      <div class="company-lines">
+        {% for line in company.lines %}{{ line }}<br>{% endfor %}
+        {% for line in company.contact %}{{ line }}{% if not forloop.last %} · {% endif %}{% endfor %}
+        {% if company.tax_id %}<br>Tax no. {{ company.tax_id }}{% endif %}
+      </div>
+    </td>
+    <td class="right">
+      <div class="doc-title">{{ doc.title }}</div>
+      <div class="number">{{ doc.number }}</div>
+      <span class="status">{{ doc.status }}</span>
+    </td>
+  </tr></table>
+
+  <table class="info"><tr>
+    {% for party in doc.parties %}
+    <td style="width: {% if doc.parties|length > 1 %}28%{% else %}38%{% endif %}">
+      <div class="label">{{ party.label }}</div>
+      <div class="party-name">{{ party.name }}</div>
+      <div class="party-lines">{% for line in party.lines %}{{ line }}{% if not forloop.last %}
+{% endif %}{% endfor %}</div>
+    </td>
+    {% endfor %}
+    <td>
+      <table class="facts">
+        {% for label, value in doc.facts %}{% if value %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% endif %}{% endfor %}
+      </table>
+    </td>
+  </tr></table>
+
+  <table class="items">
+    <thead><tr>{% for column in doc.columns %}<th class="{% if column.right %}right{% endif %}">{{ column.label }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in doc.rows %}<tr>{% for cell in row %}<td class="{% if cell.right %}right{% endif %}">{{ cell.text|linebreaksbr }}</td>{% endfor %}</tr>
+      {% empty %}<tr><td class="empty" colspan="{{ doc.columns|length }}">Nothing listed.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  {% if doc.totals %}
+  <table class="totals">
+    {% for label, value, strong in doc.totals %}<tr class="{% if strong %}strong{% endif %}"><td>{{ label }}</td><td>{{ value }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+
+  {% if doc.notes %}<div class="notes"><div class="label">Notes</div>{{ doc.notes }}</div>{% endif %}
+
+  {% if doc.signatures %}
+  <table class="signatures"><tr>{% for name in doc.signatures %}<td><div class="line">{{ name }}</div></td>{% endfor %}</tr></table>
+  {% endif %}
+
+  {% if footer %}<div class="footer">{{ footer }}</div>{% endif %}
+</main>
+{% if not pdf %}<script src="{% static 'js/platform/print.js' %}"></script>{% endif %}
+</body>
+</html>

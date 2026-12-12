@@ -1,0 +1,30 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% comment %}
+  A report with a filter bar. The view passes `page`: title, subtitle, script (static path) and init (function name).
+  The script fills #report-filter-fields and #report-root.
+{% endcomment %}
+
+{% block title %}{{ page.title }} | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <h1>{{ page.title }}</h1>
+    <p class="text-muted mb-0">{{ page.subtitle }}</p>
+  </div>
+</div>
+
+<form class="card mb-4" id="report-filters" novalidate>
+  <div class="card-body d-flex flex-wrap align-items-end gap-3" id="report-filter-fields"></div>
+</form>
+
+<div id="report-error" class="alert alert-danger d-none" role="alert"></div>
+<div id="report-root" aria-live="polite"><span class="drp-skeleton" style="height:12rem"></span></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static page.script %}"></script>
+<script>window.addEventListener('load', {{ page.init }});</script>
+{% endblock %}

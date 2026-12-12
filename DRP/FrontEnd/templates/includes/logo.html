@@ -1,0 +1,18 @@
+{% comment %}
+  Brand lockup. Shows the organization's logo image when one is configured,
+  otherwise the DRP mark followed by the organization name.
+  Optional: size="sm|lg", hide_name=1
+{% endcomment %}
+<span class="drp-logo{% if size %} drp-logo-{{ size }}{% endif %}">
+  {% if brand.logo_url %}
+    <img class="drp-logo-img" src="{{ brand.logo_url }}" alt="{{ brand.name }}">
+  {% else %}
+    <svg class="drp-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+      <rect class="drp-mark-tile" x="2" y="2" width="20" height="20" rx="3"/>
+      <rect class="drp-mark-tile" x="2" y="26" width="20" height="20" rx="3"/>
+      <path class="drp-mark-tile" d="M26 2A20 20 0 0 1 46 22H29A3 3 0 0 1 26 19Z"/>
+      <path class="drp-mark-accent" d="M46 26A20 20 0 0 1 26 46V29A3 3 0 0 1 29 26Z"/>
+    </svg>
+    {% if not hide_name %}<span class="drp-logo-name">{{ brand.name }}</span>{% endif %}
+  {% endif %}
+</span>

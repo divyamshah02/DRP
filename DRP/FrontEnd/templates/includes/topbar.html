@@ -1,0 +1,62 @@
+<header class="app-topbar">
+  <button type="button" class="btn btn-icon d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#app-sidebar" aria-controls="app-sidebar" aria-label="Open navigation">
+    <svg class="app-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+  </button>
+
+  <div class="app-topbar-spacer"></div>
+
+  {% if app_context.organization %}
+  <div class="dropdown" id="bell">
+    <button type="button" class="btn btn-icon position-relative" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+      <svg class="app-icon" aria-hidden="true"><use href="#i-bell"/></svg>
+      <span class="drp-bell-count d-none" data-bell-count aria-hidden="true">0</span>
+    </button>
+    <div class="dropdown-menu dropdown-menu-end drp-bell-menu p-0">
+      <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+        <span class="fw-semibold">Notifications</span>
+        <button type="button" class="btn btn-link btn-sm p-0" data-bell-all>Mark all read</button>
+      </div>
+      <div data-bell-list class="drp-bell-list"></div>
+      <a class="d-block text-center small py-2 border-top" href="{% url 'notifications-list' %}">See all notifications</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <button type="button" class="btn btn-icon" onclick="DRP.toggleTheme()" aria-label="Toggle light and dark mode">
+    <svg class="app-icon app-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <svg class="app-icon app-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+
+  <div class="dropdown">
+    <button type="button" class="app-user" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+      <span class="app-avatar" aria-hidden="true">{{ app_context.user.initials }}</span>
+      <span class="app-user-text">
+        <span class="app-user-name">{{ app_context.user.name }}</span>
+        <span class="app-user-org">{% if app_context.organization %}{{ app_context.organization.name }}{% else %}Platform administrator{% endif %}</span>
+      </span>
+      <svg class="app-icon app-user-caret" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+      <li class="px-3 py-2">
+        <span class="d-block fw-semibold">{{ app_context.user.name }}</span>
+        <span class="d-block small text-muted">{{ app_context.user.email }}</span>
+      </li>
+      <li><hr class="dropdown-divider"></li>
+      <li class="px-3 pt-1 pb-1 small text-muted" id="look-title">Look and feel</li>
+      <li role="group" aria-labelledby="look-title">
+        {% for item in drp_templates %}
+        <button type="button" role="menuitemradio" class="dropdown-item drp-look-item d-flex align-items-center justify-content-between gap-3{% if item.key == brand.template %} is-on{% endif %}" data-template-pick="{{ item.key }}" aria-checked="{% if item.key == brand.template %}true{% else %}false{% endif %}" onclick="DRP.setTemplate('{{ item.key }}')">
+          {{ item.label }}<svg class="app-icon drp-look-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        {% endfor %}
+        <button type="button" class="dropdown-item small text-muted" onclick="DRP.setTemplate('')">Use the company default</button>
+      </li>
+      <li><hr class="dropdown-divider"></li>
+      <li>
+        <button type="button" class="dropdown-item d-flex align-items-center gap-2" onclick="DRP.logout()">
+          <svg class="app-icon" aria-hidden="true"><use href="#i-log-out"/></svg>Sign out
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>

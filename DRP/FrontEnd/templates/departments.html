@@ -1,0 +1,19 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Departments | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <h1>Departments</h1>
+    <p class="text-muted mb-0">How your organization is divided. A department can belong to one branch or span all of them.</p>
+  </div>
+</div>
+<div class="card" id="departments-table"></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/departments.js' %}"></script>
+<script>window.addEventListener('load', DepartmentsPageInit);</script>
+{% endblock %}

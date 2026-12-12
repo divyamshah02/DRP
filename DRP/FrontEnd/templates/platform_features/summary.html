@@ -1,0 +1,29 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Management summary | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<a class="small text-muted d-inline-flex align-items-center gap-1 mb-2 d-print-none" href="{% url 'reports-hub-list' %}">
+  <svg class="app-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Reports
+</a>
+<div class="drp-page-header">
+  <div>
+    <h1>Management summary</h1>
+    <p class="text-muted mb-0" id="summary-range">{{ brand.name }}</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap align-items-end d-print-none">
+    <div id="range-presets" class="d-flex gap-2"></div>
+    <label class="drp-date-filter"><span>From</span><input type="date" class="form-control" id="range-from"></label>
+    <label class="drp-date-filter"><span>To</span><input type="date" class="form-control" id="range-to"></label>
+    <button type="button" class="btn btn-outline-secondary" id="btn-print"><svg class="app-icon" aria-hidden="true"><use href="#i-printer"/></svg> Print</button>
+  </div>
+</div>
+<div class="alert alert-danger d-none" id="summary-error" role="alert"></div>
+<div id="summary-root"><span class="drp-skeleton" style="height:12rem"></span></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/platform/reports.js' %}"></script>
+<script>window.addEventListener('load', SummaryInit);</script>
+{% endblock %}

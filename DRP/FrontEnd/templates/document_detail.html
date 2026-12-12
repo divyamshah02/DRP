@@ -1,0 +1,59 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% comment %}
+  Generic page for reading one business document. A view passes `page`: script (static path),
+  init (function name called with the document id), id, back_url and back_label.
+{% endcomment %}
+
+{% block title %}{{ page.back_label }} | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<a class="small text-muted d-inline-flex align-items-center gap-1 mb-2" href="{{ page.back_url }}">
+  <svg class="app-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>{{ page.back_label }}
+</a>
+
+<div id="detail-notice" class="alert alert-success d-none" role="status"></div>
+
+<div id="state-loading" aria-busy="true"><span class="drp-skeleton mb-3" style="width:14rem;height:2rem"></span><span class="drp-skeleton" style="height:10rem"></span></div>
+
+<div id="state-error" class="drp-state d-none">
+  <div class="drp-state-icon is-danger"><svg class="app-icon" aria-hidden="true"><use href="#i-alert-circle"/></svg></div>
+  <h3>Could not open this document</h3>
+  <p class="text-muted small" id="error-text"></p>
+  <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-retry">Try again</button>
+</div>
+
+<div id="state-content" class="d-none">
+  <div class="drp-page-header">
+    <div>
+      <p class="drp-eyebrow mb-1" id="doc-eyebrow"></p>
+      <h1 class="d-flex align-items-center gap-3 flex-wrap"><span class="font-monospace" id="doc-title"></span><span id="doc-status"></span></h1>
+    </div>
+    <div class="d-flex gap-2 flex-wrap" id="doc-actions"></div>
+  </div>
+
+  <div class="card mb-4"><div class="card-body"><dl class="drp-facts" id="doc-facts"></dl></div></div>
+
+  <div id="doc-approval"></div>
+
+  <div class="card" id="doc-lines-card">
+    <div class="card-header" id="doc-lines-title">Lines</div>
+    <div class="drp-table-wrap">
+      <table class="table align-middle mb-0">
+        <thead><tr id="doc-lines-head"></tr></thead>
+        <tbody id="doc-lines-body"></tbody>
+      </table>
+    </div>
+    <div class="p-3 d-flex justify-content-end"><div class="d-flex flex-column gap-1" style="min-width:14rem" id="doc-totals"></div></div>
+  </div>
+  <p class="text-muted mt-3 mb-0" id="doc-notes"></p>
+  <div id="doc-related"></div>
+  <div id="doc-attachments"></div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static page.script %}"></script>
+<script>window.addEventListener('load', function () { {{ page.init }}({{ page.id }}); });</script>
+{% endblock %}

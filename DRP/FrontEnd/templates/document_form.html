@@ -1,0 +1,37 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% comment %}
+  Generic page for creating or editing a draft document. A view passes `page`: script,
+  init (function name called with the document id, 0 for a new one), id, back_url, back_label.
+{% endcomment %}
+
+{% block title %}{{ page.back_label }} | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <a class="small text-muted d-inline-flex align-items-center gap-1 mb-2" href="{{ page.back_url }}">
+      <svg class="app-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>{{ page.back_label }}
+    </a>
+    <h1 id="form-title">{{ page.back_label }}</h1>
+    <p class="text-muted mb-0" id="form-subtitle"></p>
+  </div>
+</div>
+
+<div id="state-loading" aria-busy="true"><span class="drp-skeleton mb-3" style="height:12rem"></span></div>
+<div id="state-error" class="drp-state d-none">
+  <div class="drp-state-icon is-danger"><svg class="app-icon" aria-hidden="true"><use href="#i-alert-circle"/></svg></div>
+  <h3>Could not open this page</h3>
+  <p class="text-muted small" id="error-text"></p>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ page.back_url }}">Back to {{ page.back_label|lower }}</a>
+</div>
+
+<div id="doc-form" class="d-none"></div>
+<div class="d-flex justify-content-end gap-2 flex-wrap mt-4 d-none" id="form-actions"></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static page.script %}"></script>
+<script>window.addEventListener('load', function () { {{ page.init }}({{ page.id }}); });</script>
+{% endblock %}

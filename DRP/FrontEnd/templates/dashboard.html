@@ -1,0 +1,93 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <p class="drp-eyebrow mb-1">{% if app_context.membership.designation %}{{ app_context.membership.designation }}{% else %}{{ brand.name }}{% endif %}<span id="dashboard-date"></span></p>
+    <h1>Welcome back, {{ app_context.user.first_name|default:app_context.user.name }}</h1>
+  </div>
+</div>
+
+{% if app_context.subscription.access_level == 'read_only' %}
+  <div class="alert alert-warning" role="alert">
+    This organization's subscription has expired. You can view and export data, but changes are disabled.
+  </div>
+{% endif %}
+
+<div id="dashboard-error" class="alert alert-danger d-none" role="alert"></div>
+
+<ul class="nav nav-tabs drp-dash-tabs flex-nowrap mb-4" role="tablist" id="dashboard-tabs" aria-label="Dashboard sections">
+  <li class="nav-item" role="presentation">
+    <button type="button" class="nav-link active" role="tab" id="tab-overview" data-pane="overview" aria-selected="true" aria-controls="pane-overview">Overview</button>
+  </li>
+</ul>
+
+<div id="pane-overview" class="drp-dash-pane" role="tabpanel" aria-labelledby="tab-overview">
+<section aria-labelledby="attention-title" class="mb-4 d-none" id="attention-section">
+  <h2 class="drp-section-title" id="attention-title">Needs your attention</h2>
+  <div class="card"><ul class="list-group list-group-flush" id="attention-list"></ul></div>
+</section>
+
+<div id="dashboard-loading" aria-busy="true"><div class="row g-3"><div class="col-lg-3 col-sm-6"><span class="drp-skeleton" style="height:7rem"></span></div><div class="col-lg-3 col-sm-6"><span class="drp-skeleton" style="height:7rem"></span></div><div class="col-lg-3 col-sm-6"><span class="drp-skeleton" style="height:7rem"></span></div><div class="col-lg-3 col-sm-6"><span class="drp-skeleton" style="height:7rem"></span></div></div></div>
+
+<section aria-labelledby="stats-title" class="mb-4" id="stats-section" hidden>
+  <h2 class="drp-section-title" id="stats-title">Organization</h2>
+  <div class="row g-3" id="stats"></div>
+</section>
+
+<div class="row g-4">
+  <section class="col-lg-8" aria-labelledby="modules-title">
+    <h2 class="drp-section-title" id="modules-title">Your modules</h2>
+    {% if app_context.modules %}
+      <div class="row g-3">
+        {% for module in app_context.modules %}
+          <div class="col-sm-6">
+            <div class="card h-100">
+              <div class="card-body d-flex gap-3">
+                <span class="drp-tile"><svg class="app-icon" aria-hidden="true"><use href="#i-{{ module.icon }}"/></svg></span>
+                <div>
+                  <h3 class="h6 mb-1">{{ module.name }}</h3>
+                  <p class="text-muted small mb-0">{{ module.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card"><div class="drp-state">
+        <div class="drp-state-icon"><svg class="app-icon" aria-hidden="true"><use href="#i-inbox"/></svg></div>
+        <h3>No modules yet</h3>
+        <p class="text-muted small mb-0">Ask your administrator to give you access to a module.</p>
+      </div></div>
+    {% endif %}
+  </section>
+
+  <section class="col-lg-4" aria-labelledby="access-title">
+    <h2 class="drp-section-title" id="access-title">Your access</h2>
+    <div class="card">
+      <div class="card-body">
+        <p class="drp-eyebrow mb-1">Roles</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          {% for role in app_context.membership.roles %}<span class="drp-badge drp-badge-primary">{{ role }}</span>{% empty %}<span class="text-muted">No role assigned</span>{% endfor %}
+        </div>
+        <p class="drp-eyebrow mb-1">Department</p>
+        <p class="mb-3">{{ app_context.membership.department|default:"Not assigned" }}</p>
+        <p class="drp-eyebrow mb-1">Branches</p>
+        <p class="mb-0">{% if app_context.membership.all_branches %}All branches{% else %}{{ app_context.membership.branches|join:", "|default:"None assigned" }}{% endif %}</p>
+      </div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div id="dashboard-sections" aria-live="polite"></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/dashboard.js' %}"></script>
+<script>window.addEventListener('load', DashboardInit);</script>
+{% endblock %}

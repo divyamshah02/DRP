@@ -1,0 +1,61 @@
+<aside class="app-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="app-sidebar" aria-label="Main navigation">
+  <div class="offcanvas-header">
+    <a href="{% url 'dashboard-list' %}" aria-label="{{ brand.name }} dashboard">{% include 'includes/logo.html' %}</a>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#app-sidebar" aria-label="Close navigation"></button>
+  </div>
+
+  <div class="offcanvas-body app-sidebar-body">
+    <a class="app-brand" href="{% url 'dashboard-list' %}" aria-label="{{ brand.name }} dashboard">{% include 'includes/logo.html' %}</a>
+
+    <nav class="app-nav" aria-label="Primary">
+      {% for group in navigation %}
+        {% if group.collapsible %}
+          <div class="app-nav-module{% if group.active %} is-open{% endif %}" data-nav-group="{{ group.key }}">
+            <button type="button" class="app-nav-toggle{% if group.active %} has-active{% endif %}" id="nav-toggle-{{ group.key }}"
+                    aria-expanded="{% if group.active %}true{% else %}false{% endif %}" aria-controls="nav-panel-{{ group.key }}"
+                    onclick="DRP.toggleNavGroup(this)" title="{{ group.label }}">
+              <svg class="app-icon" aria-hidden="true"><use href="#i-{{ group.icon }}"/></svg>
+              <span class="app-nav-label">{{ group.label }}</span>
+              <svg class="app-icon app-nav-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="app-nav-panel" id="nav-panel-{{ group.key }}" role="region" aria-labelledby="nav-toggle-{{ group.key }}">
+              <div class="app-nav-panel-inner">
+                {% for section in group.sections %}
+                  {% if section.label %}<p class="app-nav-subtitle">{{ section.label }}</p>{% endif %}
+                  <ul class="app-nav-list app-nav-list-sub">
+                    {% for item in section.items %}
+                      <li>
+                        <a class="app-nav-link{% if item.active %} is-active{% endif %}" href="{{ item.url }}" title="{{ item.label }}"{% if item.active %} aria-current="page"{% endif %}>
+                          <svg class="app-icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg>
+                          <span class="app-nav-label">{{ item.label }}</span>
+                        </a>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        {% else %}
+          {% for section in group.sections %}
+            <ul class="app-nav-list">
+              {% for item in section.items %}
+                <li>
+                  <a class="app-nav-link{% if item.active %} is-active{% endif %}" href="{{ item.url }}" title="{{ item.label }}"{% if item.active %} aria-current="page"{% endif %}>
+                    <svg class="app-icon" aria-hidden="true"><use href="#i-{{ item.icon }}"/></svg>
+                    <span class="app-nav-label">{{ item.label }}</span>
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endfor %}
+        {% endif %}
+      {% endfor %}
+    </nav>
+
+    <button type="button" class="app-collapse" onclick="DRP.toggleSidebar()" aria-label="Collapse or expand the sidebar">
+      <svg class="app-icon" aria-hidden="true"><use href="#i-chevrons-left"/></svg>
+      <span class="app-nav-label">Collapse</span>
+    </button>
+  </div>
+</aside>

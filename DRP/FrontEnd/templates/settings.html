@@ -1,0 +1,20 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Settings | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <h1>Settings</h1>
+    <p class="text-muted mb-0">How {{ brand.name }} works for your company: currency, working hours, leave and pay rules.</p>
+  </div>
+</div>
+<div id="settings-error" class="alert alert-danger d-none" role="alert"></div>
+<div id="settings-root"><span class="drp-skeleton" style="height:16rem"></span></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/settings.js' %}"></script>
+<script>window.addEventListener('load', SettingsInit);</script>
+{% endblock %}

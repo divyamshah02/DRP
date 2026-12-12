@@ -1,0 +1,32 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Stock entry | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <a class="small text-muted d-inline-flex align-items-center gap-1 mb-2" href="{% url 'inv-entries-list' %}">
+      <svg class="app-icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>Stock entries
+    </a>
+    <h1 id="form-title">Stock entry</h1>
+    <p class="text-muted mb-0" id="form-subtitle"></p>
+  </div>
+</div>
+
+<div id="state-loading" class="d-none" aria-busy="true"><span class="drp-skeleton mb-3" style="height:12rem"></span></div>
+<div id="state-error" class="drp-state d-none">
+  <div class="drp-state-icon is-danger"><svg class="app-icon" aria-hidden="true"><use href="#i-alert-circle"/></svg></div>
+  <h3>Could not open this entry</h3>
+  <p class="text-muted small" id="error-text"></p>
+  <a class="btn btn-outline-secondary btn-sm" href="{% url 'inv-entries-list' %}">Back to stock entries</a>
+</div>
+
+<div id="entry-form"></div>
+<div class="d-flex justify-content-end gap-2 mt-4 d-none" id="form-actions"></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/inventory/entry_form.js' %}"></script>
+<script>window.addEventListener('load', function () { EntryFormInit("{{ entry_type|escapejs }}", {{ entry_id }}); });</script>
+{% endblock %}

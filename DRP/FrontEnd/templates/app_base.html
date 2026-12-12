@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% comment %}
+  Layout for every signed-in page: sidebar, top bar, content area, toasts and the shared
+  confirm dialog. Pages extend this and fill `content` (and optionally `page_head`, `page_js`).
+{% endcomment %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<script>
+  try { if (localStorage.getItem('drp-sidebar') === 'collapsed') document.documentElement.setAttribute('data-sidebar', 'collapsed'); } catch (e) {}
+</script>
+{% block page_head %}{% endblock %}
+{% endblock %}
+
+{% block body %}
+<a class="visually-hidden-focusable position-absolute p-2" href="#main-content">Skip to content</a>
+{% include 'includes/icons.html' %}
+
+<div class="app-layout">
+  {% include 'includes/sidebar.html' %}
+
+  <div class="app-main">
+    {% include 'includes/topbar.html' %}
+    <main class="app-content" id="main-content" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="drp-toasts" aria-live="polite" aria-atomic="true"></div>
+
+<div class="modal fade" id="drp-confirm" tabindex="-1" aria-labelledby="drp-confirm-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="drp-confirm-title"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><p class="mb-0" id="drp-confirm-message"></p></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="drp-confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-primary" id="drp-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ app_context|json_script:"drp-context" }}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/drp-core.js' %}"></script>
+<script src="{% static 'js/components/toast.js' %}"></script>
+<script src="{% static 'js/components/confirm.js' %}"></script>
+<script src="{% static 'js/components/lookup.js' %}"></script>
+<script src="{% static 'js/components/fields.js' %}"></script>
+<script src="{% static 'js/components/data-table.js' %}"></script>
+<script src="{% static 'js/components/form-modal.js' %}"></script>
+<script src="{% static 'js/components/document-form.js' %}"></script>
+<script src="{% static 'js/components/doc-page.js' %}"></script>
+<script src="{% static 'js/components/platform.js' %}"></script>
+{% block page_js %}{% endblock %}
+{% endblock %}

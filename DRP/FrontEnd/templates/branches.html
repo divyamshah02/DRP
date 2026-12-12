@@ -1,0 +1,19 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Branches | {{ brand.name }}{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <h1>Branches</h1>
+    <p class="text-muted mb-0">Offices, factories and warehouses your organization operates from.</p>
+  </div>
+</div>
+<div class="card" id="branches-table"></div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/branches.js' %}"></script>
+<script>window.addEventListener('load', BranchesPageInit);</script>
+{% endblock %}
