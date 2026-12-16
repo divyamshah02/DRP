@@ -53,3 +53,35 @@ class PasswordSerializer(serializers.Serializer):
 
 class ActiveSerializer(serializers.Serializer):
     active = serializers.BooleanField()
+
+
+class PriceItemInputSerializer(serializers.Serializer):
+    key = serializers.SlugField(max_length=50)
+    price = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0)
+    description = serializers.CharField(max_length=300, required=False, allow_blank=True, default='')
+
+
+class PriceBundleInputSerializer(serializers.Serializer):
+    id = serializers.IntegerField(required=False, allow_null=True, default=None)
+    name = serializers.CharField(max_length=100)
+    tag = serializers.CharField(max_length=30, required=False, allow_blank=True, default='')
+    price = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0)
+    includes = serializers.ListField(child=serializers.SlugField(max_length=50), min_length=1, max_length=20)
+    highlight = serializers.BooleanField(required=False, default=False)
+
+
+class PricingSettingsInputSerializer(serializers.Serializer):
+    gst_percent = serializers.DecimalField(max_digits=5, decimal_places=2, min_value=0, max_value=100)
+    amc_percent = serializers.DecimalField(max_digits=5, decimal_places=2, min_value=0, max_value=100)
+    amc_minimum = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0)
+    amc_included_months = serializers.IntegerField(min_value=0, max_value=60)
+    shared_hosting_monthly = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0)
+    private_hosting_monthly = serializers.DecimalField(max_digits=12, decimal_places=2, min_value=0)
+    trial_days = serializers.IntegerField(min_value=0, max_value=365)
+    currency_symbol = serializers.CharField(max_length=5)
+
+
+class PricingSaveSerializer(serializers.Serializer):
+    settings = PricingSettingsInputSerializer()
+    items = serializers.ListField(child=PriceItemInputSerializer(), min_length=1, max_length=30)
+    bundles = serializers.ListField(child=PriceBundleInputSerializer(), max_length=20)

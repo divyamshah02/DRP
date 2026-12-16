@@ -1,0 +1,45 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Guide | {{ brand.name }}{% endblock %}
+
+{% block page_head %}<link rel="stylesheet" href="{% static 'css/guide.css' %}">{% endblock %}
+
+{% block content %}
+<div class="gd-hero">
+  <div class="gd-hero-text">
+    <p class="drp-eyebrow mb-1">Interactive guide</p>
+    <h1>See how it works, one step at a time</h1>
+    <p class="text-muted mb-0">Try every flow with real forms and watch what changes. Only the modules in your plan are shown.</p>
+  </div>
+  <div class="gd-hero-actions">
+    <button type="button" class="btn btn-outline-secondary" id="gd-sample"><svg class="app-icon" aria-hidden="true"><use href="#i-download"/></svg> Load sample data</button>
+    <button type="button" class="btn btn-outline-danger" id="gd-clear"><svg class="app-icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Clear sandbox</button>
+    <button type="button" class="btn btn-primary" id="gd-present" aria-pressed="false"><svg class="app-icon" aria-hidden="true"><use href="#i-layout"/></svg> <span>Presentation mode</span></button>
+  </div>
+</div>
+
+<div class="gd-note" role="note">
+  <svg class="app-icon" aria-hidden="true"><use href="#i-info"/></svg>
+  <span><strong>Practice area.</strong> What you do here stays in this browser tab and is never saved to the server. Stock you add in Inventory can be sold in Sales, and so on. Clear the sandbox any time to start fresh.</span>
+  <span class="gd-counters" id="gd-counters" aria-live="polite"></span>
+</div>
+
+<div class="gd-tabs-wrap"><div class="gd-tabs" id="gd-tabs" role="tablist" aria-label="Guide sections"></div></div>
+<div id="gd-body" class="gd-body"></div>
+
+<button type="button" class="gd-exit btn btn-dark" id="gd-exit" hidden>Leave presentation mode</button>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/guide/sandbox.js' %}"></script>
+<script src="{% static 'js/guide/steps_inventory.js' %}"></script>
+<script src="{% static 'js/guide/steps_procurement.js' %}"></script>
+<script src="{% static 'js/guide/steps_sales.js' %}"></script>
+<script src="{% static 'js/guide/steps_production.js' %}"></script>
+<script src="{% static 'js/guide/steps_hr.js' %}"></script>
+<script src="{% static 'js/guide/steps_finance.js' %}"></script>
+<script src="{% static 'js/guide/steps_admin.js' %}"></script>
+<script src="{% static 'js/guide/guide.js' %}"></script>
+<script>window.addEventListener('load', GuideInit);</script>
+{% endblock %}

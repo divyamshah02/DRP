@@ -89,6 +89,9 @@ router.register(r'import', ImportPageViewSet, basename='import')
 router.register(r'reports', ReportsHubPageViewSet, basename='reports-hub')
 router.register(r'platform/organizations', PlatformOrganizationsPageViewSet, basename='platform-orgs')
 router.register(r'platform/organization-form', PlatformOrganizationFormPageViewSet, basename='platform-org-form')
+router.register(r'platform/price-calculator', PlatformPricingCalculatorPageViewSet, basename='platform-price-calculator')
+router.register(r'platform/pricing', PlatformPricingEditorPageViewSet, basename='platform-pricing')
+router.register(r'guide', GuidePageViewSet, basename='guide')
 router.register(r'design-system', DesignSystemViewSet, basename='design-system')
 
 urlpatterns = [

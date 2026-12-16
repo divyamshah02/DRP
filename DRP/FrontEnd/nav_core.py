@@ -80,3 +80,8 @@ register_nav(NavItem(
     key='core-audit', label='Audit log', url_name='audit-list', icon='history',
     permission='core.audit.view', group='Administration', group_icon='settings', group_order=900, order=50,
 ))
+
+register_nav(NavItem(
+    key='core-guide', label='Guide', url_name='guide-list', icon='info',
+    group='Overview', group_order=0, order=8,
+))

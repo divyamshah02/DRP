@@ -692,3 +692,31 @@ class ReportSummaryPageViewSet(viewsets.ViewSet):
     @check_page_authentication('core.report.view')
     def list(self, request):
         return render(request, 'platform_features/summary.html')
+
+
+# ---------------------------------------------------------------------------
+# Product guide and the price list (platform console)
+# ---------------------------------------------------------------------------
+class GuidePageViewSet(viewsets.ViewSet):
+    """The interactive product guide: step by step flows for every module the organization has."""
+
+    @handle_exceptions
+    @check_page_authentication()
+    def list(self, request):
+        return render(request, 'guide.html')
+
+
+class PlatformPricingCalculatorPageViewSet(viewsets.ViewSet):
+
+    @handle_exceptions
+    @check_platform_page
+    def list(self, request):
+        return render(request, 'platform/pricing_calculator.html')
+
+
+class PlatformPricingEditorPageViewSet(viewsets.ViewSet):
+
+    @handle_exceptions
+    @check_platform_page
+    def list(self, request):
+        return render(request, 'platform/pricing_editor.html')

@@ -1,0 +1,30 @@
+/* Classic: square corners, firm borders, hard shadows, ledger-style gridded tables. */
+:root[data-template="classic"] {
+  --drp-radius-sm: 2px;
+  --drp-radius: 3px;
+  --drp-radius-lg: 4px;
+  --drp-border: #C9D2D9;
+  --drp-shadow: 2px 2px 0 var(--drp-border-strong);
+  --drp-shadow-lg: 6px 6px 0 rgba(15, 27, 36, .25);
+  --drp-card-pad: 1.1rem;
+  --drp-heading-weight: 700;
+  --drp-heading-tracking: 0;
+  --drp-btn-weight: 700;
+  --drp-th-transform: uppercase;
+  --drp-th-tracking: .04em;
+}
+:root[data-template="classic"][data-theme="dark"] {
+  --drp-border: #2D4252;
+  --drp-shadow: 2px 2px 0 #000;
+  --drp-shadow-lg: 6px 6px 0 #000;
+}
+
+[data-template="classic"] .card { border-width: 2px; --bs-card-border-width: 2px; }
+[data-template="classic"] .card-header { background: var(--drp-surface-2); border-bottom: 2px solid var(--drp-border); text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; }
+[data-template="classic"] .table > :not(caption) > * > * { border: 1px solid var(--drp-border); padding: .5rem .75rem; }
+[data-template="classic"] .table > thead > tr > th { background: var(--drp-surface-2); border-bottom: 2px solid var(--drp-border-strong); color: var(--drp-text); }
+[data-template="classic"] .btn { border-width: 2px; text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
+[data-template="classic"] .form-control, [data-template="classic"] .form-select { border-width: 2px; }
+[data-template="classic"] .drp-badge { border-radius: 2px; text-transform: uppercase; letter-spacing: .04em; }
+[data-template="classic"] .modal-content { border-width: 2px; }
+[data-template="classic"] .alert { border-width: 2px; }

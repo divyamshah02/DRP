@@ -7,10 +7,10 @@ from utils.decorators import check_platform_admin, handle_exceptions
 from utils.pagination import paginate
 from utils.responses import api_error, api_response
 
-from . import services
+from . import pricing, services
 from .serializers import (
     ActiveSerializer, AdministratorSerializer, CustomerCreateSerializer, ModuleToggleSerializer,
-    OrganizationUpdateSerializer, PasswordSerializer, SubscriptionUpdateSerializer,
+    OrganizationUpdateSerializer, PasswordSerializer, PricingSaveSerializer, SubscriptionUpdateSerializer,
 )
 
 
@@ -173,3 +173,20 @@ class PlatformSummaryViewSet(viewsets.ViewSet):
     @check_platform_admin
     def list(self, request):
         return api_response(data=services.summary())
+
+
+class PlatformPricingViewSet(viewsets.ViewSet):
+    """The price list behind the price calculator: module prices, bundles, GST, maintenance and hosting."""
+
+    @handle_exceptions
+    @check_platform_admin
+    def list(self, request):
+        return api_response(data=pricing.catalogue())
+
+    @handle_exceptions
+    @check_platform_admin
+    def create(self, request):
+        data, error = _valid(PricingSaveSerializer, request)
+        if error:
+            return error
+        return api_response(data=pricing.save_catalogue(data))

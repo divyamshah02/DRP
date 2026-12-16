@@ -1,0 +1,21 @@
+/* Basic: flat, compact and dependable. No shadows, minimal decoration. */
+:root[data-template="basic"] {
+  --drp-radius-sm: 4px;
+  --drp-radius: 6px;
+  --drp-radius-lg: 8px;
+  --drp-shadow: none;
+  --drp-shadow-lg: 0 8px 24px rgba(15, 27, 36, .18);
+  --drp-card-pad: 1rem;
+  --drp-heading-weight: 600;
+  --drp-heading-tracking: 0;
+  --drp-btn-weight: 500;
+  --drp-th-transform: none;
+  --drp-th-tracking: 0;
+  --drp-th-size: .8125rem;
+}
+
+[data-template="basic"] .table > :not(caption) > * > * { padding: .5rem .75rem; }
+[data-template="basic"] .table > thead > tr > th { color: var(--drp-text); border-bottom: 1px solid var(--drp-border-strong); }
+[data-template="basic"] .btn { --bs-btn-padding-y: .4rem; --bs-btn-padding-x: .85rem; }
+[data-template="basic"] .drp-badge { border-radius: 4px; }
+[data-template="basic"] .drp-badge::before { display: none; }

@@ -1,0 +1,89 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Price calculator | {{ brand.name }}{% endblock %}
+
+{% block page_head %}<link rel="stylesheet" href="{% static 'css/pricing.css' %}">{% endblock %}
+
+{% block content %}
+<div class="drp-page-header pc-noprint">
+  <div>
+    <p class="drp-eyebrow mb-1">DRP platform</p>
+    <h1>Price calculator</h1>
+    <p class="text-muted mb-0">Pick the modules a customer needs and the total adds up as you go. Built for the screen in a sales call.</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary" href="{% url 'platform-pricing-list' %}"><svg class="app-icon" aria-hidden="true"><use href="#i-tag"/></svg> Edit the price list</a>
+    <button type="button" class="btn btn-outline-secondary" id="pc-reset"><svg class="app-icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg> Start again</button>
+    <button type="button" class="btn btn-primary" id="pc-print"><svg class="app-icon" aria-hidden="true"><use href="#i-printer"/></svg> Print the quote</button>
+  </div>
+</div>
+
+<div id="pc-error" class="alert alert-danger d-none" role="alert"></div>
+
+<div id="pc-root" class="pc-layout" aria-busy="true">
+  <div class="pc-main">
+    <section class="card pc-noprint" aria-labelledby="pc-customer-title">
+      <div class="card-body">
+        <h2 class="h6 mb-3" id="pc-customer-title">Who is it for?</h2>
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label" for="pc-customer">Customer or company</label>
+            <input class="form-control" id="pc-customer" placeholder="For example Sunrise Engineering" autocomplete="off">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="pc-users">People who will use it</label>
+            <input class="form-control" id="pc-users" type="number" min="1" value="25" inputmode="numeric">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="pc-modules-title">
+      <div class="pc-section-head pc-noprint">
+        <h2 class="h6 mb-0" id="pc-modules-title">What do they need?</h2>
+        <span class="text-muted small">Core is always included. Tap a module to add it.</span>
+      </div>
+      <div class="pc-modules" id="pc-modules"></div>
+    </section>
+
+    <section aria-labelledby="pc-bundles-title" class="pc-noprint">
+      <div class="pc-section-head">
+        <h2 class="h6 mb-0" id="pc-bundles-title">Or start from a bundle</h2>
+        <span class="text-muted small">A bundle is cheaper than the same modules bought one by one.</span>
+      </div>
+      <div id="pc-suggest" class="pc-suggest d-none" role="status"></div>
+      <div class="pc-bundles" id="pc-bundles"></div>
+    </section>
+
+    <section class="card pc-noprint" aria-labelledby="pc-hosting-title">
+      <div class="card-body">
+        <h2 class="h6 mb-3" id="pc-hosting-title">Hosting</h2>
+        <div class="pc-choices" id="pc-hosting" role="radiogroup" aria-labelledby="pc-hosting-title"></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="pc-summary" aria-label="Quote summary">
+    <div class="pc-quote card">
+      <div class="card-body">
+        <p class="drp-eyebrow mb-1" id="pc-quote-date"></p>
+        <h2 class="pc-quote-title" id="pc-quote-title">Your quote</h2>
+        <div id="pc-lines" class="pc-lines"></div>
+        <div class="pc-total">
+          <span>Pay on day one</span>
+          <strong id="pc-total-now">0</strong>
+          <small id="pc-total-note"></small>
+        </div>
+        <dl class="pc-facts" id="pc-facts"></dl>
+        <p class="pc-foot" id="pc-foot"></p>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/platform/pricing_calculator.js' %}"></script>
+<script>window.addEventListener('load', PricingCalculatorInit);</script>
+{% endblock %}

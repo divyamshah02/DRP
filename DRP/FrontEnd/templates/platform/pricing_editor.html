@@ -1,0 +1,34 @@
+{% extends 'app_base.html' %}
+{% load static %}
+
+{% block title %}Price list | {{ brand.name }}{% endblock %}
+
+{% block page_head %}<link rel="stylesheet" href="{% static 'css/pricing.css' %}">{% endblock %}
+
+{% block content %}
+<div class="drp-page-header">
+  <div>
+    <p class="drp-eyebrow mb-1">DRP platform</p>
+    <h1>Price list</h1>
+    <p class="text-muted mb-0">The prices, bundles and terms the price calculator uses. Changes apply to the next quote, not to quotes already given.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'platform-price-calculator-list' %}"><svg class="app-icon" aria-hidden="true"><use href="#i-wallet"/></svg> Open the calculator</a>
+</div>
+
+<div id="pe-error" class="alert alert-danger d-none" role="alert"></div>
+
+<div id="pe-root" class="d-flex flex-column gap-4" aria-busy="true"></div>
+
+<div class="pe-savebar" id="pe-savebar" hidden>
+  <span id="pe-savebar-text">You have changes that are not saved yet.</span>
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-outline-secondary" id="pe-discard">Discard</button>
+    <button type="button" class="btn btn-primary" id="pe-save"><span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>Save the price list</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="{% static 'js/platform/pricing_editor.js' %}"></script>
+<script>window.addEventListener('load', PricingEditorInit);</script>
+{% endblock %}
